@@ -1,15 +1,23 @@
 import 'config.dart';
 
-/// TODO(P2): title is required and at least [minTitle] characters after trim.
-/// Return an error message, or null when the value is valid.
+// สุทธิวงค์ ทิพย์มาก
 String? validateTitle(String? v) {
+  final trimmed = v?.trim() ?? '';
+  if (trimmed.isEmpty) return 'กรุณากรอกชื่อหนังสือ';
+  if (trimmed.length < minTitle) {
+    return 'ชื่อต้องยาวอย่างน้อย $minTitle ตัวอักษร';
+  }
   return null;
 }
 
-/// TODO(P2): pages is a whole number from 1 to [maxPages].
 String? validatePages(String? v) {
+  final trimmed = v?.trim() ?? '';
+  final pages = int.tryParse(trimmed);
+  if (pages == null) return 'กรุณากรอกจำนวนหน้าเป็นตัวเลข';
+  if (pages < 1 || pages > maxPages) {
+    return 'จำนวนหน้าต้องอยู่ระหว่าง 1–$maxPages';
+  }
   return null;
 }
 
-// Used so the import is not reported as unused before you write the code.
 String limitsText() => 'ชื่อ ≥ $minTitle ตัวอักษร · 1–$maxPages หน้า';
